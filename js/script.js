@@ -106,17 +106,14 @@ if (form) {
           successMsg.style.display = "none";
         }, 5000);
       } else {
-        const data = await response.json();
-
-        console.error("Erro Formspree:", response.status, data);
-
         alert(
-          data.errors?.map((erro) => erro.message).join("\n") ||
-            `Erro ao enviar. Código HTTP: ${response.status}`,
+          "Não foi possível enviar sua mensagem. Tente novamente mais tarde.",
         );
       }
     } catch (error) {
-      alert("Erro ao enviar a mensagem! Verifique sua conexão.");
+      alert(
+        "Não foi possível enviar sua mensagem. Tente novamente mais tarde.",
+      );
     } finally {
       enviando = false;
       submitBtn.disabled = false;
