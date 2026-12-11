@@ -1115,6 +1115,13 @@ main {
     opacity: .65;
 }
 
+.campo-oculto {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
 
 @media (max-width: 860px) {
     #menuNav {
