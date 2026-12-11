@@ -107,7 +107,13 @@ if (form) {
         }, 5000);
       } else {
         const data = await response.json();
-        alert(data.errors?.[0]?.message || "Erro ao enviar a mensagem!");
+
+        console.error("Erro Formspree:", response.status, data);
+
+        alert(
+          data.errors?.map((erro) => erro.message).join("\n") ||
+            `Erro ao enviar. Código HTTP: ${response.status}`,
+        );
       }
     } catch (error) {
       alert("Erro ao enviar a mensagem! Verifique sua conexão.");
